@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header><h1>Iniciar Sesión</h1></header>
+
+<main class="contenedor">
+    <div class="card">
+        <p th:if="${param.error}" style="color:red;">Correo o contraseña incorrectos</p>
+        <p th:if="${success}" style="color:green;" th:text="${success}"></p>
+
+        <form th:action="@{/login}" method="post">
+            <label>Correo:</label>
+            <input type="email" name="username" required>
+
+            <label>Contraseña:</label>
+            <input type="password" name="password" required>
+
+            <button type="submit" class="btn">Entrar</button>
+        </form>
+
+        <p>¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></p>
+    </div>
+</main>
+</body>
+</html>

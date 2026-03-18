@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <style>
+        /* Botón X sobre la imagen */
+        .img-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .delete-form {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+
+        .delete-form .btn-red {
+            background-color: #dc2626;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-form .btn-red:hover {
+            background-color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-user">
+        <img th:src="${#authentication != null and #authentication.principal != null and usuario != null and usuario.imagen != null} ? @{/uploads/{img}(img=${usuario.imagen})} : @{/images/default-user.png}"
+             alt="Usuario" class="avatar">
+        <span th:text="${#authentication != null ? #authentication.name : 'Invitado'}">Usuario</span>
+    </div>
+    <nav>
+        <a th:href="@{/home}">Home</a>
+        <a th:href="@{/subir}">Subir animal</a>
+        <a th:href="@{/perfil}">Perfil</a>
+        <a th:href="@{/logout}">Salir</a>
+        <a th:href="@{/index}">Volver</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+    <div class="grid">
+        <div class="animal-card" th:each="animal : ${animales}">
+            <div class="img-container">
+                <img th:src="${animal.imagen != null} ? @{/uploads/{img}(img=${animal.imagen})} : @{/images/no-image.png}"
+                     alt="Imagen animal" class="animal-img">
+
+                <!-- Botón de eliminar sobre la foto -->
+                <form th:if="${#authentication != null and #authentication.name == animal.usuario.email}"
+                      th:action="@{/animal/eliminar/{id}(id=${animal.id})}" method="post" class="delete-form">
+                    <button type="submit" class="btn btn-red">X</button>
+                </form>
+            </div>
+
+            <h3 th:text="${animal.nombre}">Nombre</h3>
+            <p><strong>Tipo:</strong> <span th:text="${animal.tipo}"></span></p>
+            <p><strong>Edad:</strong> <span th:text="${animal.edad}"></span></p>
+            <p><strong>Precio:</strong> $<span th:text="${animal.precio}"></span></p>
+            <p th:text="${animal.descripcion}"></p>
+            <p th:if="${animal.envioDisponible}"><strong>Envío disponible</strong></p>
+
+            <a class="btn btn-compra" th:href="@{/compra/{id}(id=${animal.id})}">Comprar</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

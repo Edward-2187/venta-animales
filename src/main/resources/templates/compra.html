@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Compra</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header><h1>Confirmar Compra</h1></header>
+
+<main class="contenedor">
+    <div class="card" th:object="${compra}">
+
+        <h2>Animal seleccionado</h2>
+
+        <img th:src="${animal.imagen != null} ? @{/uploads/{img}(img=${animal.imagen})} : @{/images/no-image.png}"
+             alt="Imagen animal"
+             class="animal-img">
+
+        <h3 th:text="${animal.nombre}">Nombre</h3>
+        <p><strong>Tipo:</strong> <span th:text="${animal.tipo}"></span></p>
+        <p><strong>Edad:</strong> <span th:text="${animal.edad}"></span></p>
+        <p><strong>Precio:</strong> $<span th:text="${animal.precio}"></span></p>
+        <p th:text="${animal.descripcion}"></p>
+
+        <form th:action="@{/compra/guardar}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{animal.id}">
+            <input type="hidden" th:field="*{usuario.id}">
+
+            <label>Método de pago:</label>
+            <select th:field="*{metodoPago}" required>
+                <option value="">Seleccione</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Efectivo">Efectivo</option>
+            </select>
+
+            <label>Tipo de entrega:</label>
+            <select th:field="*{tipoEntrega}" required>
+                <option value="">Seleccione</option>
+                <option value="Retiro">Retiro en persona</option>
+                <option value="Envio">Envío a domicilio</option>
+            </select>
+
+            <button type="submit" class="btn">Confirmar Compra</button>
+            <a th:href="@{/home}" class="btn btn-gray">Cancelar</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

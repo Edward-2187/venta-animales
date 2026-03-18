@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Venta de los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header>
+    <h1>🐾 Venta de los Animales</h1>
+    <nav>
+        <a th:href="@{/index}">Inicio</a>
+        <a th:href="@{/login}">Login</a>
+        <a th:href="@{/registro}">Registro</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+    <section class="hero">
+        <h2>Bienvenido a nuestra tienda de animales</h2>
+        <p>Compra, vende y encuentra tu mascota ideal.</p>
+        <a class="btn" th:href="@{/home}">Ver animales</a>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Venta de los Animales</p>
+</footer>
+</body>
+</html>
+
+
+
+
+

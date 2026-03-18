@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Envío</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header><h1>Datos de Envío</h1></header>
+
+<main class="contenedor">
+    <div class="card" th:object="${envio}">
+        <p th:if="${mensaje}" style="color:green;" th:text="${mensaje}"></p>
+
+        <form th:action="@{/envio}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Dirección completa:</label>
+            <input type="text" th:field="*{direccionCompleta}" required>
+
+            <label>Ciudad:</label>
+            <input type="text" th:field="*{ciudad}" required>
+
+            <label>Teléfono:</label>
+            <input type="text" th:field="*{telefono}" required>
+
+            <label>Observaciones:</label>
+            <textarea th:field="*{observaciones}" rows="4"></textarea>
+
+            <button type="submit" class="btn">Finalizar Compra</button>
+            <a th:href="@{/home}" class="btn btn-gray">Volver</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

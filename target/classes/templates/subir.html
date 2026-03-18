@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Subir Animal</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header><h1>Publicar un Animal</h1></header>
+
+<main class="contenedor">
+    <div class="card" th:object="${animal}">
+        <form th:action="@{/subir}" method="post" enctype="multipart/form-data">
+            <label>Nombre del animal:</label>
+            <input type="text" th:field="*{nombre}" required>
+
+            <label>Tipo:</label>
+            <input type="text" th:field="*{tipo}" required>
+
+            <label>Edad:</label>
+            <input type="text" th:field="*{edad}" required>
+
+            <label>Precio:</label>
+            <input type="number" step="0.01" th:field="*{precio}" required>
+
+            <label>Descripción:</label>
+            <textarea th:field="*{descripcion}" rows="4"></textarea>
+
+            <label>Imagen:</label>
+            <input type="file" name="imagenFile">
+
+            <label>¿Envío disponible?</label>
+            <select th:field="*{envioDisponible}">
+                <option value="true">Sí</option>
+                <option value="false">No</option>
+            </select>
+
+            <button type="submit" class="btn">Publicar</button>
+            <a th:href="@{/home}" class="btn btn-gray">Volver</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

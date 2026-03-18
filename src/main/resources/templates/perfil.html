@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header><h1>Mi Perfil</h1></header>
+
+<main class="contenedor">
+    <div class="card" th:object="${usuario}">
+        <img th:src="${usuario.imagen != null} ? @{/uploads/{img}(img=${usuario.imagen})} : @{/images/default-user.png}"
+             class="avatar-large" alt="Foto Usuario">
+
+        <h2 th:text="*{nombre}">Nombre Usuario</h2>
+        <p><strong>Email:</strong> <span th:text="*{email}">usuario@email.com</span></p>
+
+        <form th:action="@{/perfil/editar}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{email}">
+            <input type="hidden" th:field="*{imagen}">
+
+            <label>Nombre:</label>
+            <input type="text" th:field="*{nombre}" required>
+
+            <label>Contraseña:</label>
+            <input type="password" th:field="*{password}" placeholder="Nueva contraseña">
+
+            <label>Foto de perfil:</label>
+            <input type="file" name="imagenFile">
+
+            <button type="submit" class="btn">Actualizar</button>
+            <a th:href="@{/home}" class="btn btn-gray">Volver</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>
